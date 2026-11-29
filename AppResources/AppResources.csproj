@@ -1,0 +1,99 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Images\Bicycles\1.JPG" />
+    <None Remove="Images\Bicycles\10.JPG" />
+    <None Remove="Images\Bicycles\2.JPG" />
+    <None Remove="Images\Bicycles\3.JPG" />
+    <None Remove="Images\Bicycles\4.JPG" />
+    <None Remove="Images\Bicycles\5.JPG" />
+    <None Remove="Images\Bicycles\6.JPG" />
+    <None Remove="Images\Bicycles\7.JPG" />
+    <None Remove="Images\Bicycles\8.JPG" />
+    <None Remove="Images\Bicycles\9.JPG" />
+    <None Remove="Images\Bicycles\icon.ico" />
+    <None Remove="Images\Bicycles\icon.jpg" />
+    <None Remove="Images\Bicycles\icon.png" />
+    <None Remove="Images\Bicycles\picture.png" />
+    <None Remove="Images\Materials\2G3280.jpg" />
+    <None Remove="Images\Materials\3L7RCZ.jpg" />
+    <None Remove="Images\Materials\3XBOTN.jpeg" />
+    <None Remove="Images\Materials\BPV4MM.jpg" />
+    <None Remove="Images\Materials\F895RB.jpg" />
+    <None Remove="Images\Materials\icon.ico" />
+    <None Remove="Images\Materials\icon.jpg" />
+    <None Remove="Images\Materials\icon.png" />
+    <None Remove="Images\Materials\JVL42J.jpg" />
+    <None Remove="Images\Materials\MIO8YV.jpg" />
+    <None Remove="Images\Materials\picture.png" />
+    <None Remove="Images\Materials\PMEZMH.jpg" />
+    <None Remove="Images\Materials\S72AM3.jpg" />
+    <None Remove="Images\Materials\UER2QD.jpg" />
+    <None Remove="Images\Toys\1.JPG" />
+    <None Remove="Images\Toys\10.JPG" />
+    <None Remove="Images\Toys\2.JPG" />
+    <None Remove="Images\Toys\3.JPG" />
+    <None Remove="Images\Toys\4.JPG" />
+    <None Remove="Images\Toys\5.JPG" />
+    <None Remove="Images\Toys\6.JPG" />
+    <None Remove="Images\Toys\7.JPG" />
+    <None Remove="Images\Toys\8.JPG" />
+    <None Remove="Images\Toys\9.JPG" />
+    <None Remove="Images\Toys\icon.ico" />
+    <None Remove="Images\Toys\icon.jpg" />
+    <None Remove="Images\Toys\icon.png" />
+    <None Remove="Images\Toys\picture.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Images\Bicycles\1.JPG" />
+    <Resource Include="Images\Bicycles\10.JPG" />
+    <Resource Include="Images\Bicycles\2.JPG" />
+    <Resource Include="Images\Bicycles\3.JPG" />
+    <Resource Include="Images\Bicycles\4.JPG" />
+    <Resource Include="Images\Bicycles\5.JPG" />
+    <Resource Include="Images\Bicycles\6.JPG" />
+    <Resource Include="Images\Bicycles\7.JPG" />
+    <Resource Include="Images\Bicycles\8.JPG" />
+    <Resource Include="Images\Bicycles\9.JPG" />
+    <Resource Include="Images\Bicycles\icon.ico" />
+    <Resource Include="Images\Bicycles\icon.jpg" />
+    <Resource Include="Images\Bicycles\icon.png" />
+    <Resource Include="Images\Bicycles\picture.png" />
+    <Resource Include="Images\Materials\2G3280.jpg" />
+    <Resource Include="Images\Materials\3L7RCZ.jpg" />
+    <Resource Include="Images\Materials\3XBOTN.jpeg" />
+    <Resource Include="Images\Materials\BPV4MM.jpg" />
+    <Resource Include="Images\Materials\F895RB.jpg" />
+    <Resource Include="Images\Materials\icon.ico" />
+    <Resource Include="Images\Materials\icon.jpg" />
+    <Resource Include="Images\Materials\icon.png" />
+    <Resource Include="Images\Materials\JVL42J.jpg" />
+    <Resource Include="Images\Materials\MIO8YV.jpg" />
+    <Resource Include="Images\Materials\picture.png" />
+    <Resource Include="Images\Materials\PMEZMH.jpg" />
+    <Resource Include="Images\Materials\S72AM3.jpg" />
+    <Resource Include="Images\Materials\UER2QD.jpg" />
+    <Resource Include="Images\Toys\1.JPG" />
+    <Resource Include="Images\Toys\10.JPG" />
+    <Resource Include="Images\Toys\2.JPG" />
+    <Resource Include="Images\Toys\3.JPG" />
+    <Resource Include="Images\Toys\4.JPG" />
+    <Resource Include="Images\Toys\5.JPG" />
+    <Resource Include="Images\Toys\6.JPG" />
+    <Resource Include="Images\Toys\7.JPG" />
+    <Resource Include="Images\Toys\8.JPG" />
+    <Resource Include="Images\Toys\9.JPG" />
+    <Resource Include="Images\Toys\icon.ico" />
+    <Resource Include="Images\Toys\icon.jpg" />
+    <Resource Include="Images\Toys\icon.png" />
+    <Resource Include="Images\Toys\picture.png" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,56 @@
+﻿<UserControl x:Class="Bicycles.Views.OrderDetailsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Bicycles.Views"
+             mc:Ignorable="d" 
+             xmlns:conv="clr-namespace:Bicycles.Converters"
+             d:DesignHeight="450" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <conv:InverseBooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </UserControl.Resources>
+
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="15"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Статус:" VerticalAlignment="Center"/>
+        <ComboBox Grid.Row="1" Grid.Column="2" ItemsSource="{Binding StatusesList}" 
+                  SelectedItem="{Binding Order.OrderStatus}" DisplayMemberPath="Name"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Пункт выдачи:" VerticalAlignment="Center"/>
+        <ComboBox Grid.Row="2" Grid.Column="2" ItemsSource="{Binding PickupPointsList}" 
+                  SelectedItem="{Binding Order.OrderPoint}" DisplayMemberPath="Address"/>
+
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Дата заказа:" VerticalAlignment="Center"/>
+        <DatePicker Grid.Row="3" Grid.Column="2" SelectedDate="{Binding Order.OrderDate}"/>
+
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Дата выдачи:" VerticalAlignment="Center"/>
+        <DatePicker Grid.Row="4" Grid.Column="2" SelectedDate="{Binding Order.DeliveryDate}"/>
+
+        <StackPanel Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Сохранить" Command="{Binding SaveCommand}" 
+                    Padding="15,5" Margin="0,0,10,0" Background="LightGreen"/>
+            <Button Content="Отмена" Command="{Binding CancelCommand}" 
+                    Padding="15,5" Margin="0,0,10,0" Background="LightCoral"/>
+
+            <Button Content="Удалить" Command="{Binding DeleteCommand}" 
+                    Visibility="{Binding IsExistingOrder, Converter={StaticResource BoolToVis}}"
+                    Padding="15,5" Background="Red"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
