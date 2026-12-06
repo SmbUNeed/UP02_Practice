@@ -1,9 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using System.Configuration;
 using System.Data;
 using System.Windows;
 using Toys.Models;
-using Bicycles.Services;
 
 namespace Toys
 {
@@ -12,10 +12,13 @@ namespace Toys
     /// </summary>
     public partial class App : Application
     {
-        public App() {
-            AppConfig.AppName = "Магазин игрушек";
-            AppConfig.DbContext = new ToysContext(new DbContextOptions<ToysContext>());
+        public static readonly ToysContext Context;
+        static App() {
+            Context = new ToysContext(
+                new DbContextOptionsBuilder<ToysContext>()
+                    .UseSqlServer("Data Source=artemiy;Initial Catalog=Toys;Integrated Security=True;Trust Server Certificate=True")
+                    .Options
+            );
         }
     }
-
 }

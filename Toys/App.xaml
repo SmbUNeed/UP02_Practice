@@ -4,5 +4,34 @@
              xmlns:local="clr-namespace:Toys"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
+        <SolidColorBrush x:Key="PrimaryBg" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="SecondaryBg" Color="#F5DEB3"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#DEB887"/>
+        <FontFamily x:Key="MainFont">Arial</FontFamily>
+
+        <Style TargetType="Window">
+            <Setter Property="FontFamily" Value="{StaticResource MainFont}"/>
+            <Setter Property="Background" Value="{StaticResource PrimaryBg}"/>
+        </Style>
+
+        <Style TargetType="ListView">
+            <Setter Property="Background" Value="{StaticResource PrimaryBg}"/>
+        </Style>
+
+        <Style TargetType="Grid">
+            <Setter Property="Background" Value="{StaticResource PrimaryBg}"/>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+        </Style>
+
+        <Style TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource SecondaryBg}"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+        </Style>
     </Application.Resources>
 </Application>

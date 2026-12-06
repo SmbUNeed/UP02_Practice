@@ -4,9 +4,20 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Toys"
+        xmlns:conv="clr-namespace:Toys.Converters"
         mc:Ignorable="d"
+        Icon="pack://application:,,,/Images/icon.ico"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-        <Image Source="pack://application:,,,/AppResources;component/Images/Toys/icon.png" />
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Image Source="/Images/icon.png"/>
+        <Button x:Name="GoBackBtn" HorizontalAlignment="Left" Width="100" Margin="5"/>
+        <Button x:Name="LoginBtn" HorizontalAlignment="Right" Width="100" Margin="5"/>
+        
+        <Frame Grid.Row="1" Source="Views/AuthPage.xaml" x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
     </Grid>
 </Window>

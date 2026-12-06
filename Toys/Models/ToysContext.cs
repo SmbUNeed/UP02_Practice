@@ -59,7 +59,7 @@ public partial class ToysContext : DbContext
         {
             entity.ToTable("Order");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Article).HasMaxLength(30);
             entity.Property(e => e.DeliveryDate).HasColumnType("datetime");
             entity.Property(e => e.OrderDate).HasColumnType("datetime");
 
@@ -120,7 +120,6 @@ public partial class ToysContext : DbContext
         {
             entity.ToTable("Product");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Article)
                 .IsRequired()
                 .HasMaxLength(255);
@@ -174,7 +173,6 @@ public partial class ToysContext : DbContext
         {
             entity.ToTable("User");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Fullname)
                 .IsRequired()
                 .HasMaxLength(255);
