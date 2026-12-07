@@ -1,9 +1,24 @@
-﻿<Application x:Class="Matherials.App"
+﻿<Application x:Class="Materials.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:Matherials"
+             xmlns:local="clr-namespace:Materials"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <SolidColorBrush x:Key="PrimaryBg" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="SecondaryBg" Color="#DAA520"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#B8860B"/>
+        <SolidColorBrush x:Key="DiscountBrush" Color="#F4A460"/>
+
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+        </Style>
+
+        <Style TargetType="StackPanel">
+            <Setter Property="Background" Value="{StaticResource SecondaryBg}"/>
+        </Style>
     </Application.Resources>
 </Application>

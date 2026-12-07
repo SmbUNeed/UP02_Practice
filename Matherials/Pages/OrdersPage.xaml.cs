@@ -1,0 +1,47 @@
+﻿using Materials.Models;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace Materials.Pages
+{
+    /// <summary>
+    /// Логика взаимодействия для OrdersPage.xaml
+    /// </summary>
+    public partial class OrdersPage : Page
+    {
+        public OrdersPage()
+        {
+            InitializeComponent();
+
+            Load();
+
+            OrderList.SelectionChanged += (_, _) =>
+            {
+                if (OrderList.SelectedItem is Order o)
+                {
+                    NavigationService.Navigate(new OrderEditPage(o, Load));
+                }
+            };
+        }
+
+        private void Load() {
+            OrderList.ItemsSource = App.Context.Orders.Include(o => o.OrderPoint).Include(o => o.OrderStatus).ToList();
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new OrderEditPage(null, Load));
+        }
+    }
+}
