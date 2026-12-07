@@ -1,5 +1,3 @@
 <Solution>
-  <Project Path="Bicycles/Bicycles.csproj" />
-  <Project Path="Matherials/Materials.csproj" Id="26ace8a7-a763-428b-a51f-642eeb35fd86" />
   <Project Path="Toys/Toys.csproj" />
 </Solution>
