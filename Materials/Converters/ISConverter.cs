@@ -16,6 +16,7 @@ public class ISConverter : IValueConverter
         {
             if (string.IsNullOrEmpty(imgPath)) 
                 return Path.Combine("/Images", "picture.png");
+            if (!File.Exists(imgPath) && Path.IsPathRooted(imgPath)) return Path.Combine("/Images", "picture.png");
             if (Path.IsPathRooted(imgPath)) return Bitmap(imgPath);
             return Path.Combine("/Images", imgPath);
         }
@@ -28,12 +29,14 @@ public class ISConverter : IValueConverter
     }
 
     private BitmapImage Bitmap(string imgPath) {
-        var im = new BitmapImage();
-        im.BeginInit();
-        im.UriSource = new Uri(imgPath);
-        im.CacheOption = BitmapCacheOption.OnLoad;
-        im.EndInit();
-        im.Freeze();
-        return im;
+        try {
+            var im = new BitmapImage();
+            im.BeginInit();
+            im.UriSource = new Uri(imgPath);
+            im.CacheOption = BitmapCacheOption.OnLoad;
+            im.EndInit();
+            im.Freeze();
+            return im;
+        } catch { return new BitmapImage(); }
     }
 }

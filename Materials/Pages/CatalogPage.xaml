@@ -20,7 +20,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <StackPanel x:Name="MenuSp" Orientation="Horizontal"/>
-        <ListView Grid.Row="1" x:Name="ProductList">
+        <ListView Grid.Row="1" x:Name="ProductList" HorizontalContentAlignment="Stretch">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <StackPanel Orientation="Horizontal" Background="{Binding Converter={StaticResource RowConverter}}">
