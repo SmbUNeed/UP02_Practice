@@ -3,12 +3,10 @@
 using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
-using Bicycles;
-using Bicycles.Models;
 
 namespace Materials.Models;
 
-public partial class MaterialsContext : DbContext, ICoreDbContext
+public partial class MaterialsContext : DbContext
 {
     public MaterialsContext(DbContextOptions<MaterialsContext> options)
         : base(options)
@@ -61,7 +59,9 @@ public partial class MaterialsContext : DbContext, ICoreDbContext
         {
             entity.ToTable("Order");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Article)
+                .IsRequired()
+                .HasMaxLength(50);
             entity.Property(e => e.DeliveryDate).HasColumnType("datetime");
             entity.Property(e => e.OrderDate).HasColumnType("datetime");
 
@@ -124,7 +124,6 @@ public partial class MaterialsContext : DbContext, ICoreDbContext
         {
             entity.ToTable("Product");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Article)
                 .IsRequired()
                 .HasMaxLength(255);
@@ -184,7 +183,6 @@ public partial class MaterialsContext : DbContext, ICoreDbContext
 
             entity.ToTable("User");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Fullname)
                 .IsRequired()
                 .HasMaxLength(255);

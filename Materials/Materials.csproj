@@ -9,11 +9,24 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.30" />
+    <None Remove="Images\2G3280.jpg" />
+    <None Remove="Images\3L7RCZ.jpg" />
+    <None Remove="Images\3XBOTN.jpeg" />
+    <None Remove="Images\BPV4MM.jpg" />
+    <None Remove="Images\F895RB.jpg" />
+    <None Remove="Images\icon.ico" />
+    <None Remove="Images\icon.jpg" />
+    <None Remove="Images\icon.png" />
+    <None Remove="Images\JVL42J.jpg" />
+    <None Remove="Images\MIO8YV.jpg" />
+    <None Remove="Images\picture.png" />
+    <None Remove="Images\PMEZMH.jpg" />
+    <None Remove="Images\S72AM3.jpg" />
+    <None Remove="Images\UER2QD.jpg" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\AppResources\AppResources.csproj" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.34" />
   </ItemGroup>
 
   <ItemGroup>
