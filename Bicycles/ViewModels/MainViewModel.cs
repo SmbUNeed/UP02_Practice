@@ -1,4 +1,5 @@
-﻿using Bicycles.Services;
+﻿using Bicycles.Models;
+using Bicycles.Services;
 using Bicycles.Views;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -16,7 +17,7 @@ public class MainViewModel : INotifyPropertyChanged
         get => _currentView; private set
         {
             _currentView = value;
-            
+
             OnPropertyChanged(nameof(CurrentView));
         }
     }
@@ -24,6 +25,7 @@ public class MainViewModel : INotifyPropertyChanged
     private Stack<UserControl> BackStack = new Stack<UserControl>();
     public static Action GoCatalog = () => NavigationService.Navigate(new CatalogView());
     public static Action GoLogin = () => NavigationService.Navigate(new AuthView(false));
+    public static Action<Order> GoOrder = o => NavigationService.Navigate(new OrderDetailsView());
     public MainViewModel()
     {
         OnUserChanged += () => OnPropertyChanged(nameof(UserFullname));

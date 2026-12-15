@@ -13,7 +13,8 @@ namespace Bicycles.ViewModels;
 public class ManageOrdersViewModel : INotifyPropertyChanged
 {
     public ObservableCollection<OrderListViewModel> Orders { get; set; } = [];
-    public OrderListViewModel? SelectedOrder { get; set; }
+    private OrderListViewModel? _selectedOrder;
+    public OrderListViewModel? SelectedOrder { get => _selectedOrder; set { _selectedOrder = value; OpenOrderDetails(_selectedOrder); } }
     private readonly ICoreDbContext _context;
 
     public bool IsAdmin => SessionService.CurrentUser?.RoleId == 1;

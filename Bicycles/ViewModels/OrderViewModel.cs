@@ -14,6 +14,8 @@ public class OrderViewModel : INotifyPropertyChanged
     private readonly ICoreDbContext _context;
     public ObservableCollection<CartItemViewModel> CartItems { get; }
     public List<OrderPoint> PickupPoints { get; }
+    public List<OrderStatus> StatusesList { get; set; }
+    public List<OrderPoint> PickupPointsList { get; set; }
 
     private OrderPoint? _selectedPickupPoint;
     public OrderPoint? SelectedPickupPoint
@@ -22,6 +24,17 @@ public class OrderViewModel : INotifyPropertyChanged
         set
         {
             _selectedPickupPoint = value;
+            OnPropertyChanged();
+        }
+    }
+
+    private OrderStatus? _selectedStatus;
+    public OrderStatus? SelectedStatus
+    {
+        get => _selectedStatus;
+        set
+        {
+            _selectedStatus = value;
             OnPropertyChanged();
         }
     }
@@ -78,6 +91,11 @@ public class OrderViewModel : INotifyPropertyChanged
         MessageBox.Show("Заказ создан");
 
         NavigationService.Navigate(new CatalogView());
+    }
+
+    public void Load()
+    {
+
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
